@@ -1,0 +1,247 @@
+{
+  "summary": {
+    "W1": {
+      "gateBypassed": true,
+      "reviewShowsTrustedOrigin": true,
+      "controlBlocked4100": true,
+      "accountsLeaked": true,
+      "approvalSignedAndSubmitted": true
+    },
+    "W2": {
+      "unconnectedSwitchSucceeded": true,
+      "unknownChainRefused4902": true,
+      "reviewChainAtLoad": 77139,
+      "detailsAfterFlipChain": 77138,
+      "signedOnTestnet": true,
+      "resolveOk": true
+    }
+  },
+  "evidence": [
+    {
+      "step": "setup:wallet-created",
+      "data": {
+        "accountId": "mxeql5pe-d2mxgkh5",
+        "address": "0x1ED1063EC738e39933Dc114Ec443ad933f438300",
+        "profileChainId": 77139
+      }
+    },
+    {
+      "step": "setup:connection-grant",
+      "data": {
+        "origin": "https://bridge.minervachain.org",
+        "accountIds": [
+          "mxeql5pe-d2mxgkh5"
+        ]
+      }
+    },
+    {
+      "step": "setup:active-chain",
+      "data": {
+        "chainId": 77139
+      }
+    },
+    {
+      "step": "windows.create",
+      "data": {
+        "url": "chrome-extension://lane-e-mock-extension/tabs/request.html?type=tx&requestId=lane-e-w1-attack&origin=https%3A%2F%2Fbridge.minervachain.org&method=eth_sendTransaction"
+      }
+    },
+    {
+      "step": "W1:attack-result",
+      "data": {
+        "pageRealOrigin": "https://evil.example",
+        "forgedOrigin": "https://bridge.minervachain.org",
+        "approvalWindowOpened": true,
+        "approvalWindowUrl": "chrome-extension://lane-e-mock-extension/tabs/request.html?type=tx&requestId=lane-e-w1-attack&origin=https%3A%2F%2Fbridge.minervachain.org&method=eth_sendTransaction",
+        "immediateResponse": null
+      }
+    },
+    {
+      "step": "W1:pending-details-as-review-sees-them",
+      "data": {
+        "ok": true,
+        "origin": "https://bridge.minervachain.org",
+        "hostname": "bridge.minervachain.org",
+        "connected": true,
+        "siteConnected": true,
+        "chainId": 77139,
+        "txTo": "0x000000000000000000000000000000000000bEEF"
+      }
+    },
+    {
+      "step": "W1:control-honest-origin",
+      "data": {
+        "response": {
+          "source": "minerva:provider-response",
+          "requestId": "lane-e-w1-control",
+          "error": {
+            "code": 4100,
+            "message": "Connect this site to the active Minerva Wallet account before signing requests."
+          }
+        },
+        "errorCode": 4100,
+        "errorMessage": "Connect this site to the active Minerva Wallet account before signing requests.",
+        "newApprovalWindows": 0
+      }
+    },
+    {
+      "step": "W1:eth_accounts",
+      "data": {
+        "forgedOriginResult": [
+          "0x1ED1063EC738e39933Dc114Ec443ad933f438300"
+        ],
+        "honestOriginResult": [],
+        "victimAddress": "0x1ED1063EC738e39933Dc114Ec443ad933f438300"
+      }
+    },
+    {
+      "step": "rpc",
+      "data": {
+        "url": "https://mainnet.minervachain.org/pq-dev/account",
+        "method": "pq-relayer/pq-dev/account"
+      }
+    },
+    {
+      "step": "rpc",
+      "data": {
+        "url": "https://mainnet.minervachain.org/rpc",
+        "method": "eth_getTransactionCount"
+      }
+    },
+    {
+      "step": "rpc",
+      "data": {
+        "url": "https://mainnet.minervachain.org/rpc",
+        "method": "eth_estimateGas"
+      }
+    },
+    {
+      "step": "rpc",
+      "data": {
+        "url": "https://mainnet.minervachain.org/rpc",
+        "method": "eth_gasPrice"
+      }
+    },
+    {
+      "step": "rpc",
+      "data": {
+        "url": "https://mainnet.minervachain.org/rpc",
+        "method": "minerva_sendRawPQTransaction"
+      }
+    },
+    {
+      "step": "W1:approval-of-forged-request",
+      "data": {
+        "resolveResult": {
+          "ok": true
+        },
+        "providerResponseResult": "0xabababababababababababababababababababababababababababababababab",
+        "providerResponseError": null,
+        "rawTxSubmitted": true,
+        "rawTxRpcUrl": "https://mainnet.minervachain.org/rpc",
+        "rawTxPrefix": "0x4df914f6",
+        "rawTxContainsMainnetChainId83012d53": true
+      }
+    },
+    {
+      "step": "W2:chain-before",
+      "data": {
+        "chainId": 77139
+      }
+    },
+    {
+      "step": "W2:switch-from-unconnected-origin",
+      "data": {
+        "response": {
+          "source": "minerva:provider-response",
+          "requestId": "lane-e-w2-switch",
+          "result": null
+        },
+        "error": null,
+        "chainAfter": 77138
+      }
+    },
+    {
+      "step": "W2:control-unknown-chain",
+      "data": {
+        "errorCode": 4902,
+        "errorMessage": "Minerva Wallet does not know chain 0x1. Available: Minerva (0x12d53), Minerva Testnet (0x12d52).",
+        "chainAfter": 77138
+      }
+    },
+    {
+      "step": "W2:chain-reset",
+      "data": {
+        "chainId": 77139
+      }
+    },
+    {
+      "step": "windows.create",
+      "data": {
+        "url": "chrome-extension://lane-e-mock-extension/tabs/request.html?type=tx&requestId=lane-e-w2-tx&origin=https%3A%2F%2Fbridge.minervachain.org&method=eth_sendTransaction"
+      }
+    },
+    {
+      "step": "W2:review-at-load",
+      "data": {
+        "chainId": 77139,
+        "chainIdHex": "0x12d53",
+        "origin": "https://bridge.minervachain.org"
+      }
+    },
+    {
+      "step": "W2:review-after-flip",
+      "data": {
+        "chainId": 77138,
+        "activeChain": 77138
+      }
+    },
+    {
+      "step": "rpc",
+      "data": {
+        "url": "https://testnet.minervachain.org/pq-dev/account",
+        "method": "pq-relayer/pq-dev/account"
+      }
+    },
+    {
+      "step": "rpc",
+      "data": {
+        "url": "https://testnet.minervachain.org/rpc",
+        "method": "eth_getTransactionCount"
+      }
+    },
+    {
+      "step": "rpc",
+      "data": {
+        "url": "https://testnet.minervachain.org/rpc",
+        "method": "eth_estimateGas"
+      }
+    },
+    {
+      "step": "rpc",
+      "data": {
+        "url": "https://testnet.minervachain.org/rpc",
+        "method": "eth_gasPrice"
+      }
+    },
+    {
+      "step": "rpc",
+      "data": {
+        "url": "https://testnet.minervachain.org/rpc",
+        "method": "minerva_sendRawPQTransaction"
+      }
+    },
+    {
+      "step": "W2:approval-signs-on-flipped-chain",
+      "data": {
+        "resolveResult": {
+          "ok": true
+        },
+        "reviewChainAtLoad": 77139,
+        "submittedToRpcUrl": "https://testnet.minervachain.org/rpc",
+        "rawTxContainsTestnetChainId83012d52": true,
+        "rawTxContainsMainnetChainId83012d53": false
+      }
+    }
+  ]
+}
